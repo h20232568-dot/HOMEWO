@@ -2,8 +2,13 @@ import { GoogleGenAI } from "@google/genai";
 import { Device } from "../types";
 import { MOCK_DEVICES } from "../constants";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
+if (!apiKey) {
+  console.warn("API Key가 설정되지 않았습니다. Vercel 환경 변수를 확인하세요.");
+}
+
+const ai = new GoogleGenAI({ apiKey: apiKey || "" });
 export interface NewsItem {
   title: string;
   summary: string;
